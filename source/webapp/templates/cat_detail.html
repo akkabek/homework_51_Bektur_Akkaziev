@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Информация</title>
+        <style>
+        img {
+            width: 300px;
+            height: 300px;
+        }
+    </style>
+    <style>
+        body {
+            background: #c0c0c0;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            width: 400px;
+            margin: 40px auto;
+            background: #d4d0c8;
+            border: 2px solid #808080;
+            padding: 16px;
+        }
+
+        .cat-profile {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .cat-profile img {
+            width: 130px;
+            height: 130px;
+        }
+
+        .cat-info p {
+            margin-bottom: 8px;
+        }
+
+        select {
+            padding: 4px;
+            margin-bottom: 12px;
+        }
+
+        button {
+            display: block;
+            padding: 6px 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        {% if cat.get_avatar == 'happy' %}
+            <img src="https://i.pinimg.com/736x/8d/16/ed/8d16ed5515a8c6c56dc2bff14b0291f7.jpg" alt="Кот">
+        {% elif cat.get_avatar == 'neutral' %}
+            <img src="https://kinpet.ru/upload/resize_cache/uf/693/rng3rf4n5nemjj3jzw653a9fwitccyai/976_766_1d083178cba05bb44c32142a386e8af27/photo_2024_03_11_11_56_36.jpg" alt="Кот">
+        {% elif cat.get_avatar == 'sad' %}
+            <img src="https://i.pinimg.com/474x/6d/a8/e6/6da8e6d1456bfb1345cfaedf4690448e.jpg" alt="Кот">
+        {% elif cat.get_avatar == 'angry' %}
+            <img src="https://i.pinimg.com/736x/bc/8f/16/bc8f16d1e0e3032203620caf0e282de8.jpg" alt="Кот">
+        {% elif cat.get_avatar == 'sleeping' %}
+            <img src="https://img.magnific.com/free-photo/little-kitten-sleeps-with-his-paws-his-head_181624-54313.jpg?semt=ais_hybrid&w=740&q=80" alt="Кот">
+        {% endif %}
+
+        <div class="cat-profile">
+            <img src="кот.jpg" alt="Кот">
+            <div class="cat-info">
+                <p>Кот - {{ cat.name }}</p>
+                <p>Возраст - {{ cat.age }} год</p>
+                <p>Уровень счастья - {{ cat.happiness }}</p>
+                <p>Уровень сытости - {{ cat.satiety }}</p>
+            </div>
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+            <select name="action">
+                <option value="play">поиграть с котом</option>
+                <option value="feed">покормить кота</option>
+                <option value="sleep">уложить спать кота</option>
+            </select>
+            <button type="submit">подтвердить</button>
+        </form>
+
+    </div>
+</body>
+</html>

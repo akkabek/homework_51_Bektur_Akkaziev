@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Кот</title>
+</head>
+<body>
+    <p>Вас приветствует симулятор кота<br>
+    для начала введите имя кота</p>
+
+    <form method="post">
+        {% csrf_token %}
+        <input type="text" name="name" placeholder="введите имя кота">
+        <br><br>
+        <button type="submit">создать</button>
+    </form>
+</body>
+</html>
